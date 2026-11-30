@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataVision & Big Data Studio | Posgrado en Visualización y Proyectos Big Data</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar for academic reading experience */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-area, #printable-area * {
+        visibility: visible;
+      }
+      #printable-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-200">
+
+  <!-- Toast Notification Banner (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- App Shell -->
+  <div class="flex min-h-screen overflow-x-hidden">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- Left Collapsible Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-80 shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+      <!-- Brand Header -->
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold shadow-md shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Posgrado EdTech</span>
+            <h1 class="text-sm font-bold leading-tight text-slate-900 dark:text-white">DataVision & Big Data Studio</h1>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Cerrar menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Progress Bar Widget -->
+      <div class="p-4 bg-slate-50/80 dark:bg-slate-800/40 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between text-xs font-medium mb-1.5">
+          <span class="text-slate-600 dark:text-slate-300">Progreso Académico</span>
+          <span id="progress-text" class="font-bold text-indigo-600 dark:text-indigo-400">0/30 (0%)</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-indigo-600 to-cyan-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Search Filter -->
+      <div class="p-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            type="text"
+            id="sidebar-search"
+            oninput="filterSidebar(this.value)"
+            placeholder="Filtrar 30 lecciones..."
+            class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 text-slate-800 dark:text-slate-100 outline-none transition"
+          />
+        </div>
+      </div>
+
+      <!-- 5-Block Accordion Tree -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-2">
+        <!-- Populated dynamically by JS -->
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between">
+        <span>Módulos A & B • 30 Vistas</span>
+        <button onclick="resetAllProgress()" class="text-rose-500 hover:underline font-medium">Reiniciar progreso</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Sticky Top Header -->
+      <header class="sticky top-0 z-20 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Abrir navegación">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="min-w-0">
+            <div id="breadcrumb-block" class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 truncate">
+              Bloque 1 • Fundamentos de Visualización
+            </div>
+            <div id="breadcrumb-title" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+              Página 1: Bienvenida y Roadmap
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Mark Completed Toggle -->
+          <button
+            id="btn-mark-complete"
+            onclick="toggleCurrentPageComplete()"
+            class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition shadow-xs"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span id="btn-mark-complete-text" class="hidden sm:inline">Marcar completada</span>
+          </button>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button
+            onclick="toggleTheme()"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
+            title="Cambiar tema claro/oscuro"
+            aria-label="Cambiar tema"
+          >
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Lesson Container -->
+      <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8">
+        <article id="page-content" class="space-y-6">
+          <!-- Rendered dynamically -->
+        </article>
+
+        <!-- Bottom Navigation Controls -->
+        <div class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <button
+            id="btn-prev"
+            onclick="navigateRelative(-1)"
+            class="w-full sm:w-auto px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold flex items-center justify-center gap-2 transition disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>Lección Anterior</span>
+          </button>
+
+          <div class="text-xs font-medium text-slate-500 dark:text-slate-400">
+            Página <span id="footer-page-num" class="font-bold text-slate-800 dark:text-slate-200">1</span> de 30
+          </div>
+
+          <button
+            id="btn-next"
+            onclick="navigateRelative(1)"
+            class="w-full sm:w-auto px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition disabled:opacity-40 disabled:pointer-events-none"
+          >
+            <span>Siguiente Lección</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Application Logic & Full 30-Page Curriculum -->
+  <script>
+    // =========================================================================
+    // 1. STATE MANAGEMENT & PERSISTENCE (localStorage)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      THEME: 'dv_theme',
+      COMPLETED: 'dv_completed_pages',
+      SIMULATOR: 'dv_simulator_state',
+      CHECKLIST: 'dv_final_checklist',
+      CERT_NAME: 'dv_cert_name'
+    };
+
+    let activeCharts = [];
+    let streamingInterval = null;
+
+    function getCompletedPages() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.COMPLETED)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCompletedPages(arr) {
+      localStorage.setItem(STORAGE_KEYS.COMPLETED, JSON.stringify([...new Set(arr)]));
+      updateProgressUI();
+      renderSidebar();
+    }
+
+    function getSimulatorState() {
+      const defaults = {
+        vis1: null, // Optimal: 'hexbin'
+        vis2: null, // Optimal: 'sankey'
+        vis3: null, // Optimal: 'streaming_gauge'
+        archIngest: '',
+        archStorage: '',
+        archModel: '',
+        archKpi: ''
+      };
+      try {
+        return { ...defaults, ...(JSON.parse(localStorage.getItem(STORAGE_KEYS.SIMULATOR)) || {}) };
+      } catch {
+        return defaults;
+      }
+    }
+
+    function saveSimulatorState(patch) {
+      const updated = { ...getSimulatorState(), ...patch };
+      localStorage.setItem(STORAGE_KEYS.SIMULATOR, JSON.stringify(updated));
+      return updated;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-900 dark:bg-indigo-600 text-white',
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-600 text-white'
+      };
+      toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Theme initialization
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      // Re-render current page to adapt Chart.js grid/font colors
+      renderPage(getCurrentPageId());
+    }
+
+    function toggleSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    // Helper: Copy code block safely (with execCommand fallback for iframes)
+    function copyCodeBlock(btnId, codeId) {
+      const codeEl = document.getElementById(codeId);
+      if (!codeEl) return;
+      const text = codeEl.innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Código copiado al portapapeles', 'success');
+        const btn = document.getElementById(btnId);
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.innerHTML = '¡Copiado!';
+          setTimeout(() => (btn.innerHTML = orig), 1800);
+        }
+      } catch {
+        showToast('No se pudo copiar automáticamente', 'warning');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Helper: Reusable pedagogical blocks
+    function tipBox(title, text) {
+      return `
+        <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/80 flex gap-3.5 items-start">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+            </svg>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-indigo-950 dark:text-indigo-200">Tip del Profesor • ${title}</h4>
+            <p class="text-xs sm:text-sm text-indigo-900/90 dark:text-indigo-200/85 mt-1 leading-relaxed">${text}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function codeBlock(id, lang, filename, code) {
+      const escaped = code
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return `
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 text-slate-100 shadow-sm">
+          <div class="px-4 py-2.5 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono uppercase font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">${lang}</span>
+              <span class="text-xs font-mono text-slate-300">${filename}</span>
+            </div>
+            <button id="btn-${id}" onclick="copyCodeBlock('btn-${id}', 'code-${id}')" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium text-slate-200 transition">
+              Copiar código
+            </button>
+          </div>
+          <pre class="p-4 text-xs sm:text-[13px] font-mono overflow-x-auto leading-relaxed"><code id="code-${id}">${escaped}</code></pre>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 2. CURRICULUM METADATA (5 BLOCKS, 30 PAGES)
+    // =========================================================================
+    const BLOCKS = [
+      { id: 1, title: 'Bloque 1: Fundamentos de Visualización', range: [1, 6] },
+      { id: 2, title: 'Bloque 2: Herramientas y Diseño de Dashboards', range: [7, 12] },
+      { id: 3, title: 'Bloque 3: Formulación de Proyectos Big Data & DS', range: [13, 20] },
+      { id: 4, title: 'Bloque 4: Laboratorio Práctico y Simulador', range: [21, 26] },
+      { id: 5, title: 'Bloque 5: Proyecto Final en Cloud Gratuita', range: [27, 30] },
+    ];
+
+    const PAGES = [
+      // --------------------- BLOQUE 1 (1-6) ---------------------
+      {
+        id: 1,
+        block: 1,
+        title: 'Bienvenida, Roadmap y Autodiagnóstico',
+        subtitle: 'Integrando la ingeniería de datos masivos con la cognición visual y la estrategia ejecutiva.',
+        render: () => `
+          <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white shadow-lg">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-semibold tracking-wide mb-3">Módulo A + Módulo B • Nivel Posgrado</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">DataVision & Big Data Studio</h2>
+            <p class="mt-3 text-indigo-100 text-sm sm:text-base max-w-3xl leading-relaxed">
+              Un sistema analítico de petabytes fracasa si sus hallazgos no logran transformar una decisión directiva en segundos. En este programa de 30 sesiones dominarás tanto el diseño visual científicamente fundamentado como la formulación integral de propuestas de proyectos Big Data y Data Science.
+            </p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+              <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-xs">
+                <div class="text-2xl font-extrabold">30</div>
+                <div class="text-xs text-indigo-200">Lecciones Interactivas</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-xs">
+                <div class="text-2xl font-extrabold">50M+</div>
+                <div class="text-xs text-indigo-200">Escenario IoT Simulado</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-xs">
+                <div class="text-2xl font-extrabold">$0 USD</div>
+                <div class="text-xs text-indigo-200">Stack Cloud Gratuito</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10 backdrop-blur-xs">
+                <div class="text-2xl font-extrabold">100%</div>
+                <div class="text-xs text-indigo-200">Enfoque Aplicado</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">Ruta de Aprendizaje (5 Bloques)</h3>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex gap-2"><span class="font-bold text-indigo-600">01.</span> Percepción preatentiva, taxonomía visual y escalabilidad en Big Data.</li>
+                <li class="flex gap-2"><span class="font-bold text-indigo-600">02.</span> Arquitectura de dashboards streaming, UX analítico y WebGL.</li>
+                <li class="flex gap-2"><span class="font-bold text-indigo-600">03.</span> Canvas de proyecto, CRISP-DM, Data Lakehouse, KPIs y FinOps.</li>
+                <li class="flex gap-2"><span class="font-bold text-indigo-600">04.</span> Simulador TransAndes Cargo (50M eventos/día) y generador de propuesta.</li>
+                <li class="flex gap-2"><span class="font-bold text-indigo-600">05.</span> Proyecto end-to-end en BigQuery Sandbox, Google Colab y Looker Studio.</li>
+              </ul>
+            </div>
+
+            <!-- Interactive 4-Question Diagnostic Quiz -->
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Autodiagnóstico Inicial (4 Preguntas)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Evalúa tu línea base antes de iniciar el recorrido:</p>
+              <div id="diag-quiz" class="space-y-3 text-xs">
+                <div>
+                  <p class="font-semibold mb-1">1. ¿Qué ocurre al graficar 2 millones de puntos en un Scatter Plot estándar?</p>
+                  <select id="dq1" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <option value="">Selecciona respuesta...</option>
+                    <option value="ok">Overplotting (saturación visual) y bloqueo del DOM</option>
+                    <option value="bad">El navegador ordena automáticamente los clusters</option>
+                  </select>
+                </div>
+                <div>
+                  <p class="font-semibold mb-1">2. ¿Cuál es el canal visual más preciso según Cleveland & McGill?</p>
+                  <select id="dq2" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <option value="">Selecciona respuesta...</option>
+                    <option value="bad">Ángulo y área (gráficos circulares)</option>
+                    <option value="ok">Posición a lo largo de una escala común</option>
+                  </select>
+                </div>
+                <div>
+                  <p class="font-semibold mb-1">3. En CRISP-DM, ¿qué fase precede a la preparación de datos?</p>
+                  <select id="dq3" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <option value="">Selecciona respuesta...</option>
+                    <option value="ok">Comprensión del Negocio y Comprensión de los Datos</option>
+                    <option value="bad">Despliegue en producción y monitoreo MLOps</option>
+                  </select>
+                </div>
+                <div>
+                  <p class="font-semibold mb-1">4. ¿Qué formato columnar optimiza consultas analíticas en Data Lakes?</p>
+                  <select id="dq4" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <option value="">Selecciona respuesta...</option>
+                    <option value="bad">CSV sin compresión ni particionado</option>
+                    <option value="ok">Apache Parquet con compresión Snappy/ZSTD</option>
+                  </select>
+                </div>
+                <button onclick="evaluateDiagQuiz()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+                  Verificar Diagnóstico
+                </button>
+                <div id="dq-result" class="hidden p-3 rounded-xl font-medium"></div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        block: 1,
+        title: 'Psicología de la Percepción Visual y Atributos Preatentivos',
+        subtitle: 'Cómo el córtex visual humano procesa patrones en menos de 200 milisegundos.',
+        render: () => `
+          <div class="prose dark:prose-invert max-w-none space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            <p>
+              La visualización eficaz no es decoración estética; es <strong>ingeniería cognitiva</strong>. La memoria icónica humana detecta ciertos estímulos visuales de manera paralela e inconsciente en menos de <strong>200–250 ms</strong> antes de activar la atención focalizada serial. Estos se denominan <strong>atributos preatentivos</strong>.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 my-4">
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">1. Leyes de Gestalt</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Proximidad, similitud, cercamiento (enclosure) y continuidad permiten agrupar KPIs sin necesidad de líneas divisorias pesadas.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">2. Jerarquía de Cleveland-McGill</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Precisión decreciente: Posición en escala común &gt; Longitud &gt; Ángulo/Pendiente &gt; Área &gt; Volumen &gt; Saturación de color.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm">3. Ratio Datos-Tinta (Tufte)</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Maximizar la proporción de píxeles dedicados a información real eliminando bordes 3D, sombras y cuadrículas redundantes.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Preattentive Demo -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Laboratorio Interactivo: Detección Preatentiva de Anomalías</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Intenta contar cuántos nodos críticos (&gt;90°C) existen en la matriz de 48 servidores.</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="setPreattentiveMode('clutter')" id="btn-pre-clutter" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200">Sin Atributo Preatentivo</button>
+                <button onclick="setPreattentiveMode('popout')" id="btn-pre-popout" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Con Color + Tamaño Preatentivo</button>
+              </div>
+            </div>
+            <div id="preattentive-grid" class="grid grid-cols-8 sm:grid-cols-12 gap-2.5 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
+              <!-- Rendered by JS -->
+            </div>
+            <p id="preattentive-caption" class="text-xs text-slate-600 dark:text-slate-400 mt-3">
+              Observa cómo el uso estratégico de matiz intenso (rojo alerta) y escala convierte una búsqueda secuencial lenta de 8 segundos en una detección instantánea de 0.2 segundos (hay exactamente 4 anomalías).
+            </p>
+          </div>
+
+          ${tipBox('Menos es más en tableros ejecutivos', 'Nunca uses más de 2 atributos preatentivos simultáneos (por ejemplo, color intenso + posición). Si todo brilla en neón, nada destaca y se produce ceguera por saturación cognitiva.')}
+        `,
+        onMount: () => setPreattentiveMode('popout')
+      },
+      {
+        id: 3,
+        block: 1,
+        title: 'Taxonomía de Gráficos: Comparación, Distribución, Composición y Relación',
+        subtitle: 'Matriz de selección rigurosa según la naturaleza estadística de las variables.',
+        render: () => `
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-indigo-600 dark:text-indigo-400 uppercase">1. Comparación</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-300">Barras horizontales (rankings), barras agrupadas, Bullet charts y líneas de tendencia temporal.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-cyan-600 dark:text-cyan-400 uppercase">2. Distribución</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-300">Histogramas, Boxplots (cuartiles y outliers), Violin plots y curvas de densidad KDE.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-emerald-600 dark:text-emerald-400 uppercase">3. Composición</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-300">Barras apiladas al 100%, Treemaps jerárquicos y Waterfall (cascada de ingresos/costos).</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-amber-600 dark:text-amber-400 uppercase">4. Relación</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-300">Scatter plots (2 variables), Bubble charts (3 variables) y matrices de correlación.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Explorador Interactivo de Taxonomía</h3>
+                <p class="text-xs text-slate-500">Alterna entre familias de gráficos para analizar latencia de clústeres Spark.</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="renderTaxonomyChart('comparison')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white">Comparación (Barras)</button>
+                <button onclick="renderTaxonomyChart('distribution')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">Distribución (Histograma)</button>
+                <button onclick="renderTaxonomyChart('relation')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-800">Relación (Burbuja)</button>
+              </div>
+            </div>
+            <div class="h-72 w-full">
+              <canvas id="chart-taxonomy"></canvas>
+            </div>
+          </div>
+
+          ${tipBox('Prohibición de Pie Charts multi-categoría', 'Evita los gráficos circulares (torta/dona) cuando tengas más de 3 categorías o valores cercanos entre sí. El ojo humano subestima ángulos agudos y sobreestima ángulos obtusos; un gráfico de barras ordenadas comunica la misma proporción con un 40% mayor precisión.')}
+        `,
+        onMount: () => renderTaxonomyChart('comparison')
+      },
+      {
+        id: 4,
+        block: 1,
+        title: 'El Desafío de las 5 V del Big Data en la Representación Visual',
+        subtitle: 'Resolviendo el overplotting y la latencia cuando los registros superan los millones.',
+        render: () => `
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            Las herramientas tradicionales de BI colapsan ante las <strong>5 V del Big Data</strong>: <em>Volumen</em> (millones de puntos saturan el DOM y causan <strong>overplotting</strong>), <em>Velocidad</em> (streams continuos), <em>Variedad</em> (grafos, JSON, geoespacial), <em>Veracidad</em> (valores atípicos extremos) y <em>Valor</em>.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Demostración: Overplotting Crudo vs. Agregación por Densidad (Binning)</h3>
+                <p class="text-xs text-slate-500">Simulación de telemetría GPS vs consumo de combustible.</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="renderBigDataScatter('raw')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white">Vista Cruda (Overplotting)</button>
+                <button onclick="renderBigDataScatter('binned')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white">Vista Agregada (Centroides + Densidad)</button>
+              </div>
+            </div>
+            <div class="h-72 w-full">
+              <canvas id="chart-overplotting"></canvas>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-slate-900 dark:text-white">Hexagonal Binning</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Agrupa millones de coordenadas 2D en celdas hexagonales coloreadas por densidad de frecuencia.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-slate-900 dark:text-white">Datashader / Rasterización</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Renderiza los datos en el servidor en una matriz de píxeles fija antes de enviar la imagen al navegador.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-slate-900 dark:text-white">Muestreo Estratificado</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Conserva el 100% de los outliers críticos mientras muestrea estadísticamente la masa central normal.</p>
+            </div>
+          </div>
+        `,
+        onMount: () => renderBigDataScatter('raw')
+      },
+      {
+        id: 5,
+        block: 1,
+        title: 'Técnicas Avanzadas: Heatmaps, Treemaps, Sankey, Redes y Mapas',
+        subtitle: 'Visualizando alta dimensionalidad, jerarquías, flujos y topologías complejas.',
+        render: () => `
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Diagramas de Sankey</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-300">Ideales para flujos origen-destino, embudos de conversión, trazabilidad logística y asignación presupuestaria donde el grosor del enlace codifica magnitud.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Treemaps & Sunburst</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-300">Representan estructuras arbóreas de miles de nodos (ej. particiones de almacenamiento HDFS o ventas por familia/SKU) mediante rectángulos anidados.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Grafos de Redes (Force-Directed)</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-300">Esenciales en detección de fraude bancario, análisis de cadenas de suministro y comunidades en redes sociales mediante métricas de centralidad.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Mapas Coropléticos vs. H3 Uber</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-300">Evita el sesgo de área geográfica (regiones grandes dominan visualmente) utilizando grillas hexagonales uniformes como Uber H3 o Deck.gl.</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Matriz de Intensidad Horaria (Simulación Heatmap de Tráfico Cloud)</h3>
+            <p class="text-xs text-slate-500 mb-4">El radio y color de cada celda codifica la carga de consultas SQL por día y franja horaria.</p>
+            <div class="h-72 w-full">
+              <canvas id="chart-heatmap-sim"></canvas>
+            </div>
+          </div>
+        `,
+        onMount: () => {
+          const ctx = document.getElementById('chart-heatmap-sim');
+          if (!ctx) return;
+          const days = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+          const pts = [];
+          for (let d = 0; d < 7; d++) {
+            for (let h = 0; h < 12; h++) {
+              const peak = (d < 5 && h >= 4 && h <= 8) ? 14 : 5;
+              const val = Math.round(Math.random() * peak + (d < 5 ? 4 : 2));
+              pts.push({ x: h * 2, y: d, r: val });
+            }
+          }
+          registerChart(new Chart(ctx, {
+            type: 'bubble',
+            data: {
+              datasets: [{
+                label: 'Carga de Consultas (TB escaneados)',
+                data: pts,
+                backgroundColor: pts.map(p => p.r > 12 ? 'rgba(239, 68, 68, 0.8)' : p.r > 8 ? 'rgba(99, 102, 241, 0.75)' : 'rgba(6, 182, 212, 0.55)')
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                x: { title: { display: true, text: 'Hora del día (00h - 22h)' }, min: -1, max: 23 },
+                y: { ticks: { callback: v => days[v] || '' }, min: -0.5, max: 6.5 }
+              }
+            }
+          }));
+        }
+      },
+      {
+        id: 6,
+        block: 1,
+        title: 'Data Storytelling: Cómo Estructurar una Narrativa Visual Persuasiva',
+        subtitle: 'Transformando métricas aisladas en decisiones ejecutivas accionables.',
+        render: () => `
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            Según Brent Dykes, el <strong>Data Storytelling</strong> combina tres pilares: <em>Datos</em> (evidencia rigurosa), <em>Visualización</em> (claridad perceptual) y <em>Narrativa</em> (contexto causal que impulsa la acción). Un gráfico sin título conclusivo obliga a la audiencia a adivinar la historia.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-900 border-l-4 border-slate-500">
+              <span class="text-xs font-bold uppercase text-slate-500">Acto 1 • Contexto</span>
+              <h4 class="font-bold text-base mt-1">El Estado Base</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2">Establece la línea base histórica y el objetivo corporativo. Ej: "Durante 2025 mantuvimos un margen logístico estable del 22%."</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border-l-4 border-rose-500">
+              <span class="text-xs font-bold uppercase text-rose-600">Acto 2 • Conflicto</span>
+              <h4 class="font-bold text-base mt-1">El Punto de Quiebre</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2">Aísla con color preatentivo la anomalía y su causa raíz. Ej: "En Q3 los fallos de motor elevaron los costos operativos un 18%."</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border-l-4 border-emerald-500">
+              <span class="text-xs font-bold uppercase text-emerald-600">Acto 3 • Resolución</span>
+              <h4 class="font-bold text-base mt-1">La Recomendación</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-2">Cuantifica el impacto esperado de la intervención analítica. Ej: "El mantenimiento predictivo recuperará $1.4M USD anuales."</p>
+            </div>
+          </div>
+
+          ${tipBox('Títulos activos en lugar de títulos descriptivos', 'Reemplaza "Ventas por Trimestre 2025" por "Las ventas cayeron un 14% en Q3 debido a quiebres de stock en la zona sur". El título debe resumir el insight principal del gráfico.')}
+        `
+      },
+
+      // --------------------- BLOQUE 2 (7-12) ---------------------
+      {
+        id: 7,
+        block: 2,
+        title: 'Arquitectura de Visualización: Batch vs. Real-Time Streaming Dashboards',
+        subtitle: 'Patrones Lambda y Kappa aplicados a sistemas de monitoreo operativo.',
+        render: () => `
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-indigo-600 dark:text-indigo-400">Dashboards Batch (Analítica Estratégica)</h4>
+              <p class="mt-2 text-slate-600 dark:text-slate-300">Actualización horaria o diaria mediante pipelines ETL/ELT (Airflow + dbt + Data Warehouse). Alta complejidad de cruces históricos, consultas SQL ad-hoc y bajo costo de cómputo.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-cyan-600 dark:text-cyan-400">Dashboards Streaming (Analítica Operativa)</h4>
+              <p class="mt-2 text-slate-600 dark:text-slate-300">Latencia sub-segundo mediante Apache Kafka + Apache Flink / Spark Structured Streaming + motores OLAP de tiempo real (Apache Pinot, ClickHouse o Druid).</p>
+            </div>
+          </div>
+
+          <!-- Simulated Real-Time Streaming Chart -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                  Monitor IoT en Tiempo Real (Simulación Kafka Stream)
+                </h3>
+                <p class="text-xs text-slate-500">Temperatura promedio de flota (°C) con ventana deslizante de 15 eventos.</p>
+              </div>
+              <button id="btn-stream-toggle" onclick="toggleStreamingDemo()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold">
+                Pausar Stream
+              </button>
+            </div>
+            <div class="h-64 w-full">
+              <canvas id="chart-streaming"></canvas>
+            </div>
+          </div>
+        `,
+        onMount: () => startStreamingDemo()
+      },
+      {
+        id: 8,
+        block: 2,
+        title: 'Diseño UX/UI Aplicado a Analítica y Accesibilidad Visual',
+        subtitle: 'Patrones de lectura en F/Z, jerarquía visual y paletas seguras para daltonismo.',
+        render: () => `
+          <div class="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            <p>
+              Un dashboard ejecutivo debe seguir la <strong>regla de los 5 segundos</strong>: los KPIs críticos deben ubicarse en la esquina superior izquierda (inicio del patrón de lectura en <strong>F</strong> o <strong>Z</strong>), seguidos por tendencias centrales y tablas de detalle en la zona inferior.
+            </p>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+              <h4 class="font-bold text-slate-900 dark:text-white text-sm">Accesibilidad: El 8% de los hombres presenta deuteranopia (daltonismo rojo-verde)</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400">Evita escalas semáforo puras (rojo-verde) sin redundancia de iconos o luminosidad. Utiliza paletas perceptualmente uniformes:</p>
+              <div class="grid sm:grid-cols-3 gap-3 pt-1">
+                <div>
+                  <div class="h-6 rounded-lg bg-gradient-to-r from-[#440154] via-[#21918c] to-[#fde725]"></div>
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">Viridis (Continua accesible)</span>
+                </div>
+                <div>
+                  <div class="h-6 rounded-lg bg-gradient-to-r from-[#00204d] via-[#7c7b78] to-[#ffea46]"></div>
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">Cividis (Óptima para daltonismo)</span>
+                </div>
+                <div>
+                  <div class="h-6 rounded-lg bg-gradient-to-r from-[#2563eb] via-[#e2e8f0] to-[#ea580c]"></div>
+                  <span class="text-[11px] font-mono text-slate-500 mt-1 block">Azul-Naranja (Divergente segura)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 9,
+        block: 2,
+        title: 'Errores Críticos y Gráficos Engañosos',
+        subtitle: 'Cómo detectar y corregir manipulaciones visuales en informes corporativos.',
+        render: () => `
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            Truncar el eje Y en gráficos de barras, emplear dobles ejes Y con escalas arbitrarias o graficar volúmenes acumulados ocultando caídas recientes distorsiona la toma de decisiones directivas.
+          </p>
+
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Auditoría Visual: Eje Truncado vs. Eje Honesto</h3>
+                <p id="misleading-desc" class="text-xs text-rose-500 font-medium">Modo Engañoso: El eje Y inicia en 96%, exagerando una variación mínima de 1.8% como si fuera un desplome del 80%.</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="renderMisleadingChart(true)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-600 text-white">Gráfico Engañoso</button>
+                <button onclick="renderMisleadingChart(false)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 text-white">Gráfico Honesto (Base 0)</button>
+              </div>
+            </div>
+            <div class="h-64 w-full">
+              <canvas id="chart-misleading"></canvas>
+            </div>
+          </div>
+        `,
+        onMount: () => renderMisleadingChart(true)
+      },
+      {
+        id: 10,
+        block: 2,
+        title: 'Ecosistema Tecnológico: Python, D3.js y Herramientas BI Modernas',
+        subtitle: 'Comparativa arquitectónica para seleccionar la herramienta de visualización adecuada.',
+        render: () => `
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-xs sm:text-sm bg-white dark:bg-slate-900">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <tr>
+                  <th class="p-3.5 font-bold">Herramienta</th>
+                  <th class="p-3.5 font-bold">Paradigma</th>
+                  <th class="p-3.5 font-bold">Escalabilidad Big Data</th>
+                  <th class="p-3.5 font-bold">Caso de Uso Óptimo</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="p-3.5 font-semibold">Python (Plotly / Altair)</td>
+                  <td class="p-3.5">Declarativo / Programático</td>
+                  <td class="p-3.5">Alta (con WebGL / Datashader)</td>
+                  <td class="p-3.5">Notebooks DS, apps Streamlit y exploración científica.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold">D3.js / Deck.gl</td>
+                  <td class="p-3.5">Bajo nivel DOM / WebGL</td>
+                  <td class="p-3.5">Muy Alta (Deck.gl millones de puntos)</td>
+                  <td class="p-3.5">Visualizaciones a medida, mapas geoespaciales masivos.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold">Power BI / Tableau / Looker</td>
+                  <td class="p-3.5">Autoservicio BI / Drag & Drop</td>
+                  <td class="p-3.5">Alta vía DirectQuery / BigQuery BI Engine</td>
+                  <td class="p-3.5">Gobierno corporativo, reportes ejecutivos y RLS.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          ${codeBlock('py-plotly', 'Python', 'visualizacion_bigdata.py', `import plotly.express as px
+import pandas as pd
+
+# Renderizado acelerado por GPU (WebGL) mediante render_mode='webgl'
+fig = px.scatter(
+    df_telemetria,
+    x="temperatura_motor_c",
+    y="consumo_litros_100km",
+    color="estado_alerta",
+    render_mode="webgl",
+    color_discrete_map={"Normal": "#2563eb", "Crítico": "#dc2626"},
+    title="Correlación Térmica vs Consumo en 1.5M de Registros IoT"
+)
+fig.update_layout(template="plotly_dark", hovermode="closest")
+fig.show()`)}
+        `
+      },
+      {
+        id: 11,
+        block: 2,
+        title: 'Optimización de Rendimiento: WebGL, Canvas vs SVG y Muestreo LTTB',
+        subtitle: 'Manteniendo 60 FPS en el navegador ante series temporales masivas.',
+        render: () => `
+          <div class="grid sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-rose-500">SVG (DOM Vectorial)</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Cada punto crea un nodo en el DOM. A partir de ~5,000 nodos la memoria se dispara y el navegador se congela.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-indigo-500">HTML5 Canvas 2D</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Dibuja píxeles directamente en un lienzo raster sin sobrecargar el DOM. Soporta fluidamente entre 50,000 y 100,000 puntos.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-emerald-500">WebGL (Shaders GPU)</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Delega el cálculo geométrico a la tarjeta gráfica. Permite interactuar con más de 10 millones de puntos a 60 FPS.</p>
+            </div>
+          </div>
+
+          ${tipBox('Algoritmo LTTB (Largest Triangle Three Buckets)', 'Para series temporales de millones de registros, aplica downsampling LTTB en el backend: divide la serie en cubetas y conserva los puntos que forman los triángulos de mayor área, preservando picos y valles visuales con solo 1,000 puntos.')}
+        `
+      },
+      {
+        id: 12,
+        block: 2,
+        title: 'Caso de Estudio: Auditoría y Rediseño de un Dashboard Corporativo Fallido',
+        subtitle: 'Diagnóstico heurístico y transformación hacia un tablero orientado a decisiones.',
+        render: () => `
+          <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-5 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900">
+              <h4 class="font-bold text-rose-700 dark:text-rose-300 mb-2">Antes: Dashboard Legado (Antipatrones)</h4>
+              <ul class="space-y-2 text-slate-700 dark:text-slate-300 list-disc pl-4">
+                <li>14 gráficos circulares en 3D con sombras y gradientes arcoíris.</li>
+                <li>Sin comparación contra presupuesto ni período anterior (números huérfanos).</li>
+                <li>Tiempo de carga de 42 segundos por consultas SELECT * sin particionar.</li>
+                <li>Ausencia total de alertas accionables para gerencia.</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900">
+              <h4 class="font-bold text-emerald-700 dark:text-emerald-300 mb-2">Después: Dashboard Rediseñado (Buenas Prácticas)</h4>
+              <ul class="space-y-2 text-slate-700 dark:text-slate-300 list-disc pl-4">
+                <li>4 KPI Cards superiores con variación YoY, sparkline y umbral meta.</li>
+                <li>Gráfico de barras horizontales ordenadas + Bullet chart de cumplimiento.</li>
+                <li>Tabla materializada agregada en BigQuery: tiempo de respuesta &lt; 1.2s.</li>
+                <li>Paleta monocromática azul con resaltado naranja únicamente en desviaciones &gt; 5%.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // --------------------- BLOQUE 3 (13-20) ---------------------
+      {
+        id: 13,
+        block: 3,
+        title: 'De la Necesidad de Negocio al Caso de Uso Analítico',
+        subtitle: 'El Data Science Project Canvas como herramienta de alineación estratégica.',
+        render: () => `
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            El <strong>80% de los proyectos Big Data fracasan</strong> no por falta de algoritmos sofisticados, sino por resolver el problema equivocado sin patrocinio ejecutivo ni métricas de valor claras.
+          </p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-indigo-600">1. Dolor de Negocio</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">¿Qué proceso pierde dinero, tiempo o clientes hoy? Cuantificar el costo de no hacer nada.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-indigo-600">2. Decisión Accionable</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">¿Qué acción concreta tomará un humano o sistema automático con la predicción o tablero?</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-indigo-600">3. Activos de Datos</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Fuentes internas y externas disponibles, granularidad temporal e historial mínimo requerido.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-indigo-600">4. Enfoque Analítico</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Descriptivo (BI), Diagnóstico, Predictivo (ML supervisado) o Prescriptivo (Optimización).</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-indigo-600">5. Criterio de Éxito</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Umbral mínimo de impacto económico (ROI) y SLA técnico de latencia/disponibilidad.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="font-bold text-indigo-600">6. Riesgos y Ética</span>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Sesgos históricos, privacidad PII, deriva de datos (Data Drift) y gestión del cambio.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 14,
+        block: 3,
+        title: 'Metodologías Ágiles en Ciencia de Datos: CRISP-DM, KDD y Microsoft TDSP',
+        subtitle: 'Estructurando el ciclo de vida iterativo desde la exploración hasta MLOps.',
+        render: () => `
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-xs sm:text-sm bg-white dark:bg-slate-900">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="p-3.5 font-bold">Metodología</th>
+                  <th class="p-3.5 font-bold">Fases Principales</th>
+                  <th class="p-3.5 font-bold">Fortaleza Principal</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="p-3.5 font-semibold text-indigo-600 dark:text-indigo-400">CRISP-DM</td>
+                  <td class="p-3.5">Negocio → Datos → Preparación → Modelado → Evaluación → Despliegue</td>
+                  <td class="p-3.5">Estándar de la industria agnóstico a tecnología; enfatiza iteración negocio-datos.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-cyan-600 dark:text-cyan-400">Microsoft TDSP</td>
+                  <td class="p-3.5">Business Understanding → Data Acquisition → Modeling → Deployment → Customer Acceptance</td>
+                  <td class="p-3.5">Integra control de versiones Git, roles de equipo (Data Engineer, DS, Architect) y CI/CD.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-semibold text-emerald-600 dark:text-emerald-400">KDD</td>
+                  <td class="p-3.5">Selección → Preprocesamiento → Transformación → Data Mining → Interpretación</td>
+                  <td class="p-3.5">Rigor estadístico y descubrimiento de patrones en grandes bases de datos.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: 15,
+        block: 3,
+        title: 'Diagnóstico de Fuentes de Datos: Estructurados, Semiestructurados y No Estructurados',
+        subtitle: 'Formatos de serialización modernos para rendimiento analítico y ahorro de almacenamiento.',
+        render: () => `
+          <div class="grid sm:grid-cols-3 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-slate-900 dark:text-white">Estructurados (SQL / Tabular)</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Esquema rígido (Schema-on-Write). ERP, CRM, transacciones bancarias. Alta integridad referencial ACID.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-slate-900 dark:text-white">Semiestructurados (JSON / Avro)</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Esquema flexible autodescriptivo. Eventos IoT, logs web y APIs REST. Requieren evolución de esquemas.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-slate-900 dark:text-white">No Estructurados (Multimodal)</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Imágenes satelitales, audio de call centers, PDFs clínicos. Procesados mediante embeddings vectoriales y LLMs.</p>
+            </div>
+          </div>
+          ${tipBox('Conversión temprana a Apache Parquet / Iceberg', 'Nunca analices terabytes de archivos JSON o CSV directamente en tus consultas BI. Convertir JSON a formato columnar Apache Parquet reduce el tamaño en disco hasta en un 80% y acelera las consultas analíticas entre 10x y 50x gracias al predicate pushdown.')}
+        `
+      },
+      {
+        id: 16,
+        block: 3,
+        title: 'Diseño de la Arquitectura de Datos Moderna (Data Lakehouse & Medallion)',
+        subtitle: 'Combinando la escalabilidad del Data Lake con las garantías transaccionales ACID.',
+        render: () => `
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h3 class="font-bold text-base mb-4">Arquitectura Medallion (Bronze → Silver → Gold)</h3>
+            <div class="grid md:grid-cols-3 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-amber-900/10 border border-amber-700/30">
+                <span class="px-2 py-0.5 rounded bg-amber-700 text-white font-bold">CAPA BRONZE (Raw)</span>
+                <p class="mt-2 text-slate-700 dark:text-slate-300">Ingesta cruda inmutable (append-only) desde Kafka, CDC de bases SQL y APIs. Conserva auditoría completa y metadatos de origen.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-400/15 border border-slate-400/40">
+                <span class="px-2 py-0.5 rounded bg-slate-600 text-white font-bold">CAPA SILVER (Refined)</span>
+                <p class="mt-2 text-slate-700 dark:text-slate-300">Limpieza, deduplicación, tipado fuerte, manejo de nulos y modelado entidad-relación normalizado en tablas Delta Lake / Apache Iceberg.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-yellow-500/15 border border-yellow-500/40">
+                <span class="px-2 py-0.5 rounded bg-yellow-600 text-white font-bold">CAPA GOLD (Curated BI/ML)</span>
+                <p class="mt-2 text-slate-700 dark:text-slate-300">Modelos dimensionales (Esquema Estrella) y Feature Stores listos para consumo de ultra-baja latencia en dashboards ejecutivos y modelos ML.</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 17,
+        block: 3,
+        title: 'Definición de KPIs Técnicos vs. KPIs de Negocio',
+        subtitle: 'Traduciendo métricas de algoritmos en impacto financiero auditable.',
+        render: () => `
+          <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-2">KPIs Técnicos (Ingeniería & ML)</h4>
+              <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                <li><strong>Clasificación desbalanceada:</strong> PR-AUC, F1-Score, Recall (sensibilidad ante fallos críticos).</li>
+                <li><strong>Regresión / Forecasting:</strong> RMSE, MAE, MAPE.</li>
+                <li><strong>Ingeniería de Datos:</strong> Latencia p99 (&lt; 500 ms), SLA de frescura del dato (99.9%).</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">KPIs de Negocio (Comité Ejecutivo)</h4>
+              <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                <li><strong>Rentabilidad:</strong> Retorno de Inversión (ROI %), Payback Period (meses), margen EBITDA.</li>
+                <li><strong>Operaciones:</strong> OTIF (On-Time In-Full %), reducción de paradas no planificadas (%).</li>
+                <li><strong>Clientes:</strong> Reducción de tasa de abandono (Churn %), incremento en LTV.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 18,
+        block: 3,
+        title: 'Gestión de Riesgos, Calidad del Dato (Data Quality) y Viabilidad',
+        subtitle: 'Implementando contratos de datos y pruebas automatizadas en pipelines.',
+        render: () => `
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            El principio <em>"Garbage In, Garbage Out"</em> se amplifica exponencialmente en Big Data. Toda propuesta seria debe incluir un plan de observabilidad con 6 dimensiones de <strong>Data Quality</strong>:
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><strong>1. Completitud:</strong> % de campos críticos no nulos.</div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><strong>2. Unicidad:</strong> Ausencia de registros duplicados por clave primaria.</div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><strong>3. Exactitud:</strong> Valores dentro de rangos físicos/lógicos válidos.</div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><strong>4. Consistencia:</strong> Coherencia entre sistemas ERP y Data Lake.</div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><strong>5. Frescura (Timeliness):</strong> Cumplimiento de ventana de actualización.</div>
+            <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"><strong>6. Validez de Esquema:</strong> Cumplimiento de Data Contracts (Great Expectations / dbt tests).</div>
+          </div>
+        `
+      },
+      {
+        id: 19,
+        block: 3,
+        title: 'Marco Legal, Gobierno del Dato, Privacidad y Ética de IA',
+        subtitle: 'Cumplimiento normativo (GDPR / Leyes de Protección de Datos) y mitigación de sesgos.',
+        render: () => `
+          <div class="space-y-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+              <h4 class="font-bold text-slate-900 dark:text-white text-base">Pilares de Gobernanza en Proyectos Big Data</h4>
+              <p>• <strong>Privacidad desde el Diseño:</strong> Seudonimización, hashing SHA-256 con salt y enmascaramiento dinámico de datos personales (PII) antes de la ingesta analítica.</p>
+              <p>• <strong>Control de Acceso Granular:</strong> Políticas RBAC (Role-Based Access Control), seguridad a nivel de fila (Row-Level Security) y linaje de datos (OpenLineage / DataHub).</p>
+              <p>• <strong>Explicabilidad y Ética (XAI):</strong> Uso de valores SHAP / LIME para auditar modelos predictivos y evitar discriminación algorítmica por género, ubicación o nivel socioeconómico.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 20,
+        block: 3,
+        title: 'Estructura del Documento Ejecutivo de Propuesta y FinOps Cloud',
+        subtitle: 'Cómo presentar el caso de negocio, cronograma y estimación de costos en la nube.',
+        render: () => `
+          <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-indigo-600 dark:text-indigo-400 mb-2">Índice Estándar de Propuesta Ejecutiva</h4>
+              <ol class="list-decimal pl-4 space-y-1.5 text-slate-600 dark:text-slate-300">
+                <li>Resumen Ejecutivo y Problema de Negocio Cuantificado.</li>
+                <li>Objetivos SMART y Matriz de KPIs (Negocio + Técnicos).</li>
+                <li>Diagnóstico de Fuentes de Datos y Calidad.</li>
+                <li>Arquitectura Cloud de Referencia (Ingesta, Lakehouse, BI/ML).</li>
+                <li>Diseño Conceptual de Visualizaciones y Usuarios Clave.</li>
+                <li>Plan de Trabajo por Fases (MVP en 8-12 semanas).</li>
+                <li>Presupuesto FinOps, Análisis Costo-Beneficio y ROI.</li>
+                <li>Gobierno del Dato, Riesgos y Mitigación.</li>
+              </ol>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h4 class="font-bold text-emerald-600 dark:text-emerald-400 mb-2">Buenas Prácticas FinOps (Control de Costos)</h4>
+              <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                <li><strong>Separación Cómputo-Almacenamiento:</strong> Apagar clústeres Spark/Dataproc automáticamente fuera de ventana de procesamiento.</li>
+                <li><strong>Particionamiento y Clustering:</strong> Reducir bytes escaneados en BigQuery/Snowflake hasta un 90%.</li>
+                <li><strong>Cálculo de ROI a 12 meses:</strong> <code>ROI = ((Beneficio Neto - Inversión Total) / Inversión Total) × 100</code>.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // --------------------- BLOQUE 4 (21-26) ---------------------
+      {
+        id: 21,
+        block: 4,
+        title: 'Introducción al Simulador: Caso Real "TransAndes Cargo"',
+        subtitle: 'Laboratorio práctico de decisiones de visualización y arquitectura Big Data.',
+        render: () => `
+          <div class="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-500/30 shadow-lg">
+            <div class="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-2">
+              <span>Escenario Oficial del Simulador • Páginas 22 a 24</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold">Caso Empresarial: TransAndes Cargo S.A.</h3>
+            <p class="mt-3 text-slate-200 text-sm leading-relaxed">
+              La empresa logística interurbana <strong>"TransAndes Cargo"</strong> sufre una <strong>pérdida del 18% en su rentabilidad operativa</strong> debido a retrasos recurrentes en corredores montañosos y fallos mecánicos imprevistos de su flota de 1,200 camiones.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-3 mt-5 text-xs">
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <div class="font-bold text-cyan-300">Volumen y Velocidad IoT</div>
+                <p class="mt-1 text-slate-200">50 millones de registros diarios de sensores (GPS, temperatura de motor, RPM, combustible) en formato <strong>JSON</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <div class="font-bold text-cyan-300">Datos Transaccionales</div>
+                <p class="mt-1 text-slate-200">Tablas <strong>SQL</strong> históricas de facturación, guías de despacho, mantenimiento taller y rutas entre 12 centros logísticos.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <div class="font-bold text-cyan-300">Requerimiento del Directorio</div>
+                <p class="mt-1 text-slate-200">Diseñar el cuadro de mando ejecutivo/operativo y formular la propuesta técnica-financiera del proyecto.</p>
+              </div>
+            </div>
+            <div class="mt-6">
+              <button onclick="navigateTo(22)" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs sm:text-sm transition shadow-md">
+                Iniciar Simulador (Parte 1: Visualización) →
+              </button>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 22,
+        block: 4,
+        title: '[SIMULADOR - PARTE 1] Selección de Técnicas de Visualización',
+        subtitle: 'Elige la visualización óptima para cada requerimiento de TransAndes Cargo y observa la previsualización en vivo.',
+        render: () => {
+          const st = getSimulatorState();
+          return `
+            <div class="space-y-6">
+              <!-- Challenge 1 -->
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Reto Visual 1: Correlación Temperatura de Motor vs. Fallo Mecánico (50M de registros IoT)</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3">Necesitas identificar en qué umbral térmico y de RPM se disparan las averías sin colapsar el navegador.</p>
+                <div class="grid sm:grid-cols-3 gap-2.5 text-xs">
+                  <button onclick="selectSimVis('vis1', 'pie')" class="p-3 rounded-xl border text-left transition ${st.vis1 === 'pie' ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    A) Gráfico de Torta (Pie Chart) con 25 rangos de temperatura
+                  </button>
+                  <button onclick="selectSimVis('vis1', 'raw_scatter')" class="p-3 rounded-xl border text-left transition ${st.vis1 === 'raw_scatter' ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    B) Scatter Plot SVG estándar cargando los 50M puntos crudos
+                  </button>
+                  <button onclick="selectSimVis('vis1', 'hexbin')" class="p-3 rounded-xl border text-left transition ${st.vis1 === 'hexbin' ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    C) Heatmap de Densidad / Hexagonal Binning (WebGL) con resaltar de outliers
+                  </button>
+                </div>
+                <div id="sim-feedback-vis1" class="mt-3"></div>
+                <div class="h-56 w-full mt-3 ${st.vis1 ? '' : 'hidden'}" id="sim-chart-wrap-1">
+                  <canvas id="sim-chart-1"></canvas>
+                </div>
+              </div>
+
+              <!-- Challenge 2 -->
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Reto Visual 2: Flujo de Carga y Cuellos de Botella entre 12 Centros Logísticos</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3">El gerente de operaciones quiere ver qué rutas origen-destino concentran mayor volumen y retrasos.</p>
+                <div class="grid sm:grid-cols-3 gap-2.5 text-xs">
+                  <button onclick="selectSimVis('vis2', 'sankey')" class="p-3 rounded-xl border text-left transition ${st.vis2 === 'sankey' ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    A) Diagrama de Sankey / Matriz Origen-Destino ordenada por retraso
+                  </button>
+                  <button onclick="selectSimVis('vis2', 'radar')" class="p-3 rounded-xl border text-left transition ${st.vis2 === 'radar' ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    B) Gráfico de Radar (Araña) superponiendo los 12 centros
+                  </button>
+                  <button onclick="selectSimVis('vis2', 'table')" class="p-3 rounded-xl border text-left transition ${st.vis2 === 'table' ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    C) Tabla plana de 144 filas sin formato condicional
+                  </button>
+                </div>
+                <div id="sim-feedback-vis2" class="mt-3"></div>
+                <div class="h-56 w-full mt-3 ${st.vis2 ? '' : 'hidden'}" id="sim-chart-wrap-2">
+                  <canvas id="sim-chart-2"></canvas>
+                </div>
+              </div>
+
+              <!-- Challenge 3 -->
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">Reto Visual 3: Monitoreo de Alertas Críticas de Telemetría en Tiempo Real</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-3">La torre de control debe detectar inmediatamente camiones que superan 105°C para detenerlos antes de fundir motor.</p>
+                <div class="grid sm:grid-cols-3 gap-2.5 text-xs">
+                  <button onclick="selectSimVis('vis3', 'streaming_bullet')" class="p-3 rounded-xl border text-left transition ${st.vis3 === 'streaming_bullet' ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    A) Serie Temporal Streaming (ventana móvil) + Bullet/KPI Alert Card con atributo preatentivo rojo
+                  </button>
+                  <button onclick="selectSimVis('vis3', 'wordcloud')" class="p-3 rounded-xl border text-left transition ${st.vis3 === 'wordcloud' ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    B) Nube de Palabras (Word Cloud) con las patentes de los camiones
+                  </button>
+                  <button onclick="selectSimVis('vis3', 'stacked_area')" class="p-3 rounded-xl border text-left transition ${st.vis3 === 'stacked_area' ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/40 font-bold' : 'border-slate-200 dark:border-slate-700 hover:border-indigo-400'}">
+                    C) Área apilada acumulada anual de temperaturas
+                  </button>
+                </div>
+                <div id="sim-feedback-vis3" class="mt-3"></div>
+                <div class="h-56 w-full mt-3 ${st.vis3 ? '' : 'hidden'}" id="sim-chart-wrap-3">
+                  <canvas id="sim-chart-3"></canvas>
+                </div>
+              </div>
+
+              <div class="flex justify-end">
+                <button onclick="navigateTo(23)" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold">
+                  Continuar a Parte 2: Constructor de Arquitectura →
+                </button>
+              </div>
+            </div>
+          `;
+        },
+        onMount: () => {
+          const st = getSimulatorState();
+          if (st.vis1) renderSimVisPreview('vis1', st.vis1);
+          if (st.vis2) renderSimVisPreview('vis2', st.vis2);
+          if (st.vis3) renderSimVisPreview('vis3', st.vis3);
+        }
+      },
+      {
+        id: 23,
+        block: 4,
+        title: '[SIMULADOR - PARTE 2] Constructor de Arquitectura y Propuesta Big Data',
+        subtitle: 'Configura el stack tecnológico y la definición estratégica para TransAndes Cargo.',
+        render: () => {
+          const st = getSimulatorState();
+          return `
+            <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-5">
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Configurador de Arquitectura End-to-End</h3>
+                <p class="text-xs text-slate-500">Selecciona la decisión técnica y de negocio más adecuada para 50M eventos JSON/día + alertas en tiempo real:</p>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                <div>
+                  <label class="font-bold block mb-1.5">1. Capa de Ingesta de Datos IoT (50M JSON/día)</label>
+                  <select id="sim-archIngest" onchange="saveSimulatorState({archIngest: this.value})" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                    <option value="">-- Selecciona arquitectura de ingesta --</option>
+                    <option value="streaming_kafka" ${st.archIngest === 'streaming_kafka' ? 'selected' : ''}>Streaming Event-Driven (Apache Kafka / Cloud Pub/Sub) + CDC para SQL</option>
+                    <option value="batch_ftp" ${st.archIngest === 'batch_ftp' ? 'selected' : ''}>Carga Batch nocturna vía archivos CSV por FTP cada 24 horas</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="font-bold block mb-1.5">2. Capa de Almacenamiento Analítico</label>
+                  <select id="sim-archStorage" onchange="saveSimulatorState({archStorage: this.value})" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                    <option value="">-- Selecciona almacenamiento --</option>
+                    <option value="lakehouse_medallion" ${st.archStorage === 'lakehouse_medallion' ? 'selected' : ''}>Data Lakehouse Medallion (Parquet/Delta particionado) + Cloud Data Warehouse</option>
+                    <option value="single_mysql" ${st.archStorage === 'single_mysql' ? 'selected' : ''}>Base de datos relacional transaccional única (MySQL) sin particionar</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="font-bold block mb-1.5">3. Enfoque Analítico y Ciencia de Datos</label>
+                  <select id="sim-archModel" onchange="saveSimulatorState({archModel: this.value})" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                    <option value="">-- Selecciona enfoque analítico --</option>
+                    <option value="predictive_ml" ${st.archModel === 'predictive_ml' ? 'selected' : ''}>Mantenimiento Predictivo (Clasificación de riesgo de fallo) + Optimización de Rutas</option>
+                    <option value="descriptive_only" ${st.archModel === 'descriptive_only' ? 'selected' : ''}>Solo reportes descriptivos estáticos en PDF al cierre de cada mes</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="font-bold block mb-1.5">4. KPI Principal de Éxito de Negocio</label>
+                  <select id="sim-archKpi" onchange="saveSimulatorState({archKpi: this.value})" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+                    <option value="">-- Selecciona KPI rector --</option>
+                    <option value="otif_roi" ${st.archKpi === 'otif_roi' ? 'selected' : ''}>Reducción de fallos mecánicos no planificados (-35%), mejora OTIF (+12%) y ROI neto</option>
+                    <option value="vanity_loc" ${st.archKpi === 'vanity_loc' ? 'selected' : ''}>Cantidad de tablas creadas y líneas de código Python escritas</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-slate-500">Tus elecciones se guardan automáticamente en el navegador.</span>
+                <button onclick="navigateTo(24)" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+                  Evaluar Simulador y Ver Nota del Profesor →
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 24,
+        block: 4,
+        title: '[SIMULADOR - PARTE 3] Evaluación Automática y Feedback del Profesor',
+        subtitle: 'Diagnóstico integral de tus decisiones de visualización, arquitectura y negocio.',
+        render: () => {
+          const evalData = evaluateSimulator();
+          return `
+            <div class="space-y-6">
+              <!-- Score Header -->
+              <div class="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center md:text-left">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold ${evalData.score >= 80 ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' : evalData.score >= 50 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">
+                    ${evalData.badge}
+                  </span>
+                  <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                    Calificación Final: ${evalData.score}% <span class="text-base font-normal text-slate-500">(${evalData.correctCount}/7 criterios óptimos)</span>
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl">
+                    ${evalData.summary}
+                  </p>
+                  <div class="pt-2 flex flex-wrap gap-2 justify-center md:justify-start">
+                    <button onclick="resetSimulator()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+                      Reiniciar Simulador
+                    </button>
+                    <button onclick="navigateTo(25)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+                      Generar Documento de Propuesta →
+                    </button>
+                  </div>
+                </div>
+
+                <div class="w-full md:w-72 h-56 shrink-0">
+                  <canvas id="chart-sim-radar"></canvas>
+                </div>
+              </div>
+
+              <!-- Detailed Item-by-Item Feedback -->
+              <div class="space-y-3">
+                <h4 class="font-bold text-base text-slate-900 dark:text-white">Desglose Técnico del Profesor</h4>
+                ${evalData.items.map(item => `
+                  <div class="p-4 rounded-2xl border ${item.ok ? 'bg-emerald-50/60 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-900' : 'bg-rose-50/60 dark:bg-rose-950/25 border-rose-200 dark:border-rose-900'} text-xs sm:text-sm">
+                    <div class="flex items-center justify-between font-bold">
+                      <span>${item.label}</span>
+                      <span class="${item.ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${item.ok ? '✓ Óptimo (+14.3 pts)' : '✗ Mejorable (0 pts)'}</span>
+                    </div>
+                    <p class="mt-1 text-slate-700 dark:text-slate-300">${item.feedback}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        },
+        onMount: () => {
+          const evalData = evaluateSimulator();
+          const ctx = document.getElementById('chart-sim-radar');
+          if (!ctx) return;
+          registerChart(new Chart(ctx, {
+            type: 'radar',
+            data: {
+              labels: ['Visualización Big Data', 'Ingesta & Storage', 'Analítica Predictiva', 'Alineación Negocio'],
+              datasets: [{
+                label: 'Competencia Demostrada (%)',
+                data: evalData.dimensions,
+                backgroundColor: 'rgba(99, 102, 241, 0.25)',
+                borderColor: '#6366f1',
+                pointBackgroundColor: '#6366f1'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: { r: { min: 0, max: 100, ticks: { display: false } } }
+            }
+          }));
+        }
+      },
+      {
+        id: 25,
+        block: 4,
+        title: 'Generador Descargable de la Propuesta de Proyecto (Markdown / PDF)',
+        subtitle: 'Personaliza los parámetros del caso TransAndes Cargo y descarga el documento ejecutivo listo para presentar.',
+        render: () => `
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3 text-xs sm:text-sm">
+              <h3 class="font-bold text-base text-slate-900 dark:text-white">Editor de Parámetros de la Propuesta</h3>
+              <div>
+                <label class="font-semibold block mb-1">Autor / Arquitecto Líder</label>
+                <input id="prop-author" oninput="updateProposalPreview()" type="text" value="Estudiante Posgrado Big Data" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="font-semibold block mb-1">Nombre del Proyecto</label>
+                <input id="prop-title" oninput="updateProposalPreview()" type="text" value="Plataforma Predictiva de Telemetría y Optimización Logística TransAndes 360" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="font-semibold block mb-1">Inversión Cloud & Equipo Estimada (USD)</label>
+                <input id="prop-budget" oninput="updateProposalPreview()" type="text" value="$145,000 USD (Año 1)" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <div>
+                <label class="font-semibold block mb-1">Ahorro Anual Proyectado y ROI</label>
+                <input id="prop-roi" oninput="updateProposalPreview()" type="text" value="$620,000 USD/año • ROI Neto: 327% • Payback: 3.5 meses" class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+              </div>
+              <div class="pt-2 flex flex-wrap gap-2">
+                <button onclick="downloadProposalMarkdown()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                  Descargar Propuesta (.md)
+                </button>
+                <button onclick="window.print()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold">
+                  Imprimir / Guardar PDF
+                </button>
+              </div>
+            </div>
+
+            <div id="printable-area" class="p-5 rounded-2xl bg-slate-900 text-slate-100 border border-slate-800 font-mono text-xs overflow-auto max-h-[520px] whitespace-pre-wrap leading-relaxed" id="proposal-preview">
+            </div>
+          </div>
+        `,
+        onMount: () => updateProposalPreview()
+      },
+      {
+        id: 26,
+        block: 4,
+        title: 'Banco de Plantillas y Rúbricas de Evaluación Profesional',
+        subtitle: 'Criterios de excelencia utilizados por comités de arquitectura y dirección.',
+        render: () => `
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table class="w-full text-left text-xs bg-white dark:bg-slate-900">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="p-3.5 font-bold">Dimensión (Peso)</th>
+                  <th class="p-3.5 font-bold text-emerald-600">Excelente (90-100%)</th>
+                  <th class="p-3.5 font-bold text-amber-600">Competente (70-89%)</th>
+                  <th class="p-3.5 font-bold text-rose-600">Insuficiente (&lt;70%)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                <tr>
+                  <td class="p-3.5 font-bold">1. Alineación Negocio y KPIs (25%)</td>
+                  <td class="p-3.5">Cuantifica dolor financiero, define KPIs SMART (ROI, OTIF) y vincula cada métrica a una acción concreta.</td>
+                  <td class="p-3.5">Define objetivos generales y métricas técnicas pero sin cálculo claro de impacto económico.</td>
+                  <td class="p-3.5">Enfoque puramente tecnológico sin justificación de negocio ni métricas de éxito.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">2. Arquitectura Big Data (30%)</td>
+                  <td class="p-3.5">Separa ingesta streaming/batch, aplica Lakehouse Medallion particionado en Parquet y optimiza FinOps.</td>
+                  <td class="p-3.5">Arquitectura funcional pero con cuellos de botella en formatos crudos o latencia.</td>
+                  <td class="p-3.5">Propone bases relacionales monolíticas incapaces de escalar a millones de eventos.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">3. Rigor Visual y UX (30%)</td>
+                  <td class="p-3.5">Aplica atributos preatentivos, paletas accesibles, evita overplotting y estructura Data Storytelling.</td>
+                  <td class="p-3.5">Gráficos legibles pero con exceso de ruido visual o elección subóptima para alta densidad.</td>
+                  <td class="p-3.5">Usa gráficos circulares multi-categoría, ejes truncados o tablas sin jerarquía.</td>
+                </tr>
+                <tr>
+                  <td class="p-3.5 font-bold">4. Gobernanza, Ética y Riesgos (15%)</td>
+                  <td class="p-3.5">Incluye anonimización PII, controles Data Quality, mitigación de sesgos y plan de gestión del cambio.</td>
+                  <td class="p-3.5">Menciona seguridad básica pero omite calidad del dato o riesgos operativos.</td>
+                  <td class="p-3.5">Omite por completo aspectos legales, privacidad o calidad de fuentes.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+
+      // --------------------- BLOQUE 5 (27-30) ---------------------
+      {
+        id: 27,
+        block: 5,
+        title: 'Guía de Configuración de Entornos Cloud 100% Gratuitos',
+        subtitle: 'Infraestructura real de Big Data y Visualización sin tarjeta de crédito.',
+        render: () => `
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300">
+            Para ejecutar el proyecto final de posgrado no necesitas invertir dinero ni ingresar tarjetas de crédito. Configura este stack cloud gratuito en menos de 15 minutos:
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300 text-[11px] font-bold">1. Motor Big Data SQL</span>
+              <h4 class="font-bold text-base mt-2">Google Cloud BigQuery Sandbox</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Ingresa a <code>console.cloud.google.com/bigquery</code> con tu cuenta Gmail. Incluye <strong>1 TB de procesamiento de consultas al mes</strong> y 10 GB de almacenamiento gratuito sin tarjeta de crédito, más acceso directo a cientos de datasets públicos de terabytes.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 text-[11px] font-bold">2. Ciencia de Datos & Python</span>
+              <h4 class="font-bold text-base mt-2">Google Colab / Kaggle Notebooks</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Entornos Jupyter en la nube con RAM y GPU gratuitas (hasta 30h/semana en Kaggle). Permiten conectar directamente con BigQuery mediante <code>google-cloud-bigquery</code> y generar gráficos interactivos con Plotly.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 text-[11px] font-bold">3. BI Ejecutivo Cloud</span>
+              <h4 class="font-bold text-base mt-2">Google Looker Studio</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">100% gratuito en <code>lookerstudio.google.com</code>. Se conecta nativamente a tus tablas o vistas agregadas de BigQuery Sandbox para publicar dashboards interactivos con enlace compartible.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300 text-[11px] font-bold">4. Despliegue App Analítica</span>
+              <h4 class="font-bold text-base mt-2">GitHub + Streamlit Community Cloud</h4>
+              <p class="mt-1 text-slate-600 dark:text-slate-400">Aloja tu repositorio con el código Python, consultas SQL y documento Markdown en GitHub y despliega una app web interactiva pública sin costo en <code>share.streamlit.io</code>.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 28,
+        block: 5,
+        title: '[PROYECTO FINAL - ENUNCIADO] Reto Integrador End-to-End',
+        subtitle: 'Analítica de Movilidad Urbana Masiva con Datasets Públicos Reales de BigQuery.',
+        render: () => `
+          <div class="p-6 rounded-3xl bg-gradient-to-br from-indigo-900 to-slate-900 text-white space-y-4">
+            <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold">Trabajo Final Obligatorio • Infraestructura Cloud Gratuita</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold">Optimización de Flota y Tarifas Dinámicas en Movilidad Urbana</h3>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              Actuarás como Arquitecto de Datos y Científico de Datos Principal para una operadora de movilidad metropolitana. Utilizando el dataset público real de BigQuery <code>bigquery-public-data.new_york_taxi_trips.tlc_yellow_trips_2022</code> (más de 39 millones de viajes reales), deberás diagnosticar patrones de demanda, congestión horaria, propinas y zonas subatendidas para formular una propuesta de proyecto de asignación dinámica de flota.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-2 text-xs">
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <strong>Entregable 1 (BigQuery SQL):</strong> Consulta SQL optimizada con filtros de partición, limpieza de outliers (tarifas &lt; $0 o distancias = 0) y agregación por zona y franja horaria.
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <strong>Entregable 2 (Google Colab):</strong> Notebook Python conectado a BigQuery con análisis exploratorio, cálculo de correlación distancia-tarifa y 2 visualizaciones interactivas en Plotly.
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <strong>Entregable 3 (Looker Studio / Streamlit):</strong> Dashboard ejecutivo publicado con al menos 4 visualizaciones justificadas teóricamente (atributos preatentivos y accesibilidad).
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <strong>Entregable 4 (Propuesta Ejecutiva):</strong> Documento de 3 páginas (usando la plantilla de la Pág. 25) con arquitectura Lakehouse, KPIs, FinOps y ROI proyectado.
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 29,
+        block: 5,
+        title: 'Guía Paso a Paso de Implementación en la Nube Gratuita',
+        subtitle: 'Código SQL y Python listo para copiar y ejecutar en BigQuery Sandbox y Google Colab.',
+        render: () => `
+          <div class="space-y-5">
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">Paso 1: Consulta Agregada en BigQuery Sandbox (Ahorro de cuota 1 TB)</h3>
+              <p class="text-xs text-slate-500 mb-2">Ejecuta esta consulta en BigQuery Sandbox y guarda el resultado como tabla en tu dataset personal (ej. <code>proyecto_final.resumen_movilidad</code>) para conectarlo a Looker Studio sin re-escanear millones de filas:</p>
+              ${codeBlock('bq-sql', 'SQL (BigQuery)', 'agregacion_taxi_nyc.sql', `SELECT
+  EXTRACT(DAYOFWEEK FROM pickup_datetime) AS dia_semana,
+  EXTRACT(HOUR FROM pickup_datetime) AS hora_dia,
+  pickup_location_id,
+  COUNT(*) AS total_viajes,
+  ROUND(AVG(trip_distance), 2) AS distancia_promedio_millas,
+  ROUND(AVG(total_amount), 2) AS tarifa_promedio_usd,
+  ROUND(AVG(SAFE_DIVIDE(tip_amount, fare_amount)) * 100, 2) AS pct_propina_promedio
+FROM
+  \`bigquery-public-data.new_york_taxi_trips.tlc_yellow_trips_2022\`
+WHERE
+  pickup_datetime BETWEEN '2022-01-01' AND '2022-06-30'
+  AND trip_distance > 0.2 AND trip_distance < 80
+  AND fare_amount > 2.5 AND total_amount < 500
+GROUP BY 1, 2, 3
+HAVING total_viajes >= 50
+ORDER BY total_viajes DESC;`)}
+            </div>
+
+            <div>
+              <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">Paso 2: Conexión desde Google Colab y Visualización Interactiva Plotly</h3>
+              ${codeBlock('colab-py', 'Python (Colab)', 'analisis_exploratorio_colab.py', `from google.colab import auth
+from google.cloud import bigquery
+import plotly.express as px
+
+# 1. Autenticación gratuita con tu cuenta Google
+auth.authenticate_user()
+PROJECT_ID = "tu-id-proyecto-sandbox"  # Reemplaza con tu Project ID
+client = bigquery.Client(project=PROJECT_ID)
+
+# 2. Lectura de la tabla agregada
+query = """
+SELECT dia_semana, hora_dia, SUM(total_viajes) AS viajes, AVG(tarifa_promedio_usd) AS tarifa
+FROM \`tu-id-proyecto-sandbox.proyecto_final.resumen_movilidad\`
+GROUP BY 1, 2
+"""
+df = client.query(query).to_dataframe()
+
+# 3. Heatmap accesible (Cividis) de demanda horaria vs día
+fig = px.density_heatmap(
+    df, x="hora_dia", y="dia_semana", z="viajes",
+    color_continuous_scale="Cividis",
+    title="Mapa de Calor de Demanda Horaria de Flota (H1 2022)",
+    labels={"hora_dia": "Hora del Día", "dia_semana": "Día (1=Dom, 7=Sáb)", "viajes": "Total Viajes"}
+)
+fig.show()`)}
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 30,
+        block: 5,
+        title: 'Entrega Final, Glosario Técnico y Certificación del Curso',
+        subtitle: 'Valida tus entregables y emite tu certificado de finalización.',
+        render: () => {
+          const checklist = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKLIST) || '{}');
+          const completedCount = getCompletedPages().length;
+          const simScore = evaluateSimulator().score;
+          const savedName = localStorage.getItem(STORAGE_KEYS.CERT_NAME) || '';
+          const items = [
+            { id: 'c1', label: 'Consulta SQL optimizada y particionada ejecutada en Google BigQuery Sandbox.' },
+            { id: 'c2', label: 'Notebook Python en Google Colab / Kaggle con análisis exploratorio y gráficos Plotly.' },
+            { id: 'c3', label: 'Dashboard interactivo publicado en Looker Studio / Streamlit con paletas accesibles.' },
+            { id: 'c4', label: 'Propuesta Ejecutiva de Proyecto (máx. 3 págs.) con arquitectura Medallion, KPIs y ROI.' }
+          ];
+          return `
+            <div class="grid lg:grid-cols-2 gap-6">
+              <!-- Interactive Final Checklist -->
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Checklist de Validación del Proyecto Final</h3>
+                <p class="text-xs text-slate-500">Marca cada entregable completado antes de generar tu certificado:</p>
+                <div class="space-y-2.5 pt-1">
+                  ${items.map(it => `
+                    <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 cursor-pointer text-xs sm:text-sm">
+                      <input type="checkbox" onchange="toggleChecklistItem('${it.id}', this.checked)" ${checklist[it.id] ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-indigo-600" />
+                      <span>${it.label}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Certificate Generator -->
+              <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Emisión de Certificado Académico</h3>
+                <p class="text-xs text-slate-500">Ingresa tu nombre completo para generar el diploma imprimible con tus métricas reales del curso:</p>
+                <input
+                  type="text"
+                  id="cert-name-input"
+                  value="${savedName}"
+                  oninput="updateCertPreview(this.value)"
+                  placeholder="Ej. Dra. Camila Valdés Soto"
+                  class="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"
+                />
+                <button onclick="window.print()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+                  Imprimir / Guardar Certificado en PDF
+                </button>
+              </div>
+            </div>
+
+            <!-- Printable Certificate Card -->
+            <div id="printable-area" class="p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-50 via-white to-indigo-50 dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950 border-2 border-indigo-500/40 text-center space-y-4 shadow-md">
+              <div class="text-xs font-bold uppercase tracking-[0.25em] text-indigo-600 dark:text-indigo-400">
+                DataVision & Big Data Studio • Programa de Posgrado
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+                Certificado de Especialización Aplicada
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Se otorga el presente reconocimiento académico a:</p>
+              <div id="cert-display-name" class="text-2xl sm:text-4xl font-extrabold text-indigo-700 dark:text-indigo-300 py-2 border-b border-slate-300 dark:border-slate-700 max-w-lg mx-auto">
+                ${savedName || 'Nombre del Estudiante'}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                Por haber completado satisfactoriamente el programa integral en <strong>Técnicas Avanzadas de Visualización de Datos y Formulación de Proyectos Big Data & Data Science</strong>, incluyendo la simulación arquitectónica TransAndes Cargo e implementación en infraestructura Cloud.
+              </p>
+              <div class="flex flex-wrap justify-center gap-6 pt-3 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <span>Lecciones Completadas: ${completedCount}/30</span>
+                <span>•</span>
+                <span>Nota Simulador: ${simScore}%</span>
+                <span>•</span>
+                <span>Fecha: ${new Date().toLocaleDateString('es-CL')}</span>
+              </div>
+            </div>
+
+            <!-- Technical Glossary -->
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <h3 class="font-bold text-base text-slate-900 dark:text-white mb-3">Glosario Técnico Esencial</h3>
+              <div class="grid sm:grid-cols-2 gap-3 text-xs">
+                <div><strong>Overplotting:</strong> Saturación visual causada por la superposición masiva de puntos en gráficos de dispersión sobre Big Data.</div>
+                <div><strong>Data Lakehouse:</strong> Arquitectura híbrida que combina almacenamiento económico de objetos con transacciones ACID (Delta/Iceberg).</div>
+                <div><strong>Atributos Preatentivos:</strong> Propiedades visuales (color, tamaño, posición) procesadas inconscientemente en &lt;250 ms.</div>
+                <div><strong>FinOps:</strong> Práctica cultural y financiera para optimizar el gasto variable en infraestructura analítica Cloud.</div>
+              </div>
+            </div>
+          `;
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 3. INTERACTIVE WIDGETS & CHART.JS CONTROLLERS
+    // =========================================================================
+    function registerChart(chartInstance) {
+      activeCharts.push(chartInstance);
+      return chartInstance;
+    }
+
+    function destroyActiveCharts() {
+      if (streamingInterval) {
+        clearInterval(streamingInterval);
+        streamingInterval = null;
+      }
+      activeCharts.forEach(c => {
+        try { c.destroy(); } catch {}
+      });
+      activeCharts = [];
+    }
+
+    // Page 1: Diagnostic Quiz
+    function evaluateDiagQuiz() {
+      const answers = ['dq1', 'dq2', 'dq3', 'dq4'].map(id => document.getElementById(id)?.value);
+      if (answers.includes('')) {
+        showToast('Responde las 4 preguntas antes de verificar', 'warning');
+        return;
+      }
+      const score = answers.filter(a => a === 'ok').length;
+      const res = document.getElementById('dq-result');
+      res.classList.remove('hidden');
+      res.className = `p-3 rounded-xl font-medium text-xs ${score >= 3 ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200' : 'bg-amber-100 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200'}`;
+      res.innerHTML = `Resultado: <strong>${score}/4 respuestas correctas</strong>. ${score === 4 ? '¡Excelente base conceptual! Estás listo para profundizar.' : 'Repasa los Bloques 1 y 3 para dominar los conceptos clave.'}`;
+    }
+
+    // Page 2: Preattentive Demo
+    function setPreattentiveMode(mode) {
+      const grid = document.getElementById('preattentive-grid');
+      if (!grid) return;
+      const anomalies = [5, 19, 31, 42];
+      let html = '';
+      for (let i = 0; i < 48; i++) {
+        const isAnom = anomalies.includes(i);
+        const temp = isAnom ? (92 + (i % 6)) : (64 + (i % 12));
+        if (mode === 'clutter') {
+          html += `<div class="h-10 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-mono flex items-center justify-center border border-slate-300 dark:border-slate-700">${temp}°</div>`;
+        } else {
+          html += isAnom
+            ? `<div class="h-10 rounded-lg bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center shadow-md scale-105 ring-2 ring-rose-400">${temp}°</div>`
+            : `<div class="h-10 rounded-lg bg-slate-200/70 dark:bg-slate-800/50 text-slate-400 text-[10px] font-mono flex items-center justify-center">${temp}°</div>`;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    // Page 3: Taxonomy Explorer
+    function renderTaxonomyChart(kind) {
+      destroyActiveCharts();
+      const ctx = document.getElementById('chart-taxonomy');
+      if (!ctx) return;
+
+      if (kind === 'comparison') {
+        registerChart(new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['BigQuery', 'Snowflake', 'Databricks SQL', 'ClickHouse', 'Redshift'],
+            datasets: [{
+              label: 'Latencia P95 Consulta 100M filas (segundos)',
+              data: [1.4, 1.7, 1.5, 0.9, 2.3],
+              backgroundColor: ['#4f46e5', '#6366f1', '#818cf8', '#06b6d4', '#94a3b8'],
+              borderRadius: 8
+            }]
+          },
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false }
+        }));
+      } else if (kind === 'distribution') {
+        registerChart(new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['0-1s', '1-2s', '2-3s', '3-4s', '4-5s', '>5s (Outliers)'],
+            datasets: [{
+              label: 'Frecuencia de Consultas en Clúster',
+              data: [420, 680, 290, 110, 45, 18],
+              backgroundColor: '#06b6d4',
+              borderRadius: 6
+            }]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        }));
+      } else {
+        registerChart(new Chart(ctx, {
+          type: 'bubble',
+          data: {
+            datasets: [{
+              label: 'Nodos Spark (X: CPU %, Y: Memoria GB, R: Volumen Shuffle)',
+              data: [
+                { x: 45, y: 32, r: 10 },
+                { x: 78, y: 60, r: 18 },
+                { x: 92, y: 62, r: 24 },
+                { x: 30, y: 20, r: 8 },
+                { x: 65, y: 48, r: 14 }
+              ],
+              backgroundColor: 'rgba(99, 102, 241, 0.7)'
+            }]
+          },
+          options: { responsive: true, maintainAspectRatio: false }
+        }));
+      }
+    }
+
+    // Page 4: Big Data Overplotting vs Binned
+    function renderBigDataScatter(mode) {
+      destroyActiveCharts();
+      const ctx = document.getElementById('chart-overplotting');
+      if (!ctx) return;
+
+      if (mode === 'raw') {
+        const densePts = Array.from({ length: 450 }, () => ({
+          x: 75 + Math.random() * 35,
+          y: 28 + Math.random() * 18
+        }));
+        registerChart(new Chart(ctx, {
+          type: 'scatter',
+          data: {
+            datasets: [{
+              label: 'Puntos Superpuestos (Overplotting sin transparencia ni agregación)',
+              data: densePts,
+              backgroundColor: '#e11d48',
+              pointRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { title: { display: true, text: 'Temperatura Motor (°C)' } },
+              y: { title: { display: true, text: 'Consumo (L/100km)' } }
+            }
+          }
+        }));
+      } else {
+        registerChart(new Chart(ctx, {
+          type: 'bubble',
+          data: {
+            datasets: [
+              {
+                label: 'Operación Normal (Densidad agregada por celda)',
+                data: [
+                  { x: 80, y: 31, r: 18 },
+                  { x: 85, y: 33, r: 24 },
+                  { x: 90, y: 35, r: 20 },
+                  { x: 94, y: 37, r: 12 }
+                ],
+                backgroundColor: 'rgba(37, 99, 235, 0.65)'
+              },
+              {
+                label: 'Cluster Crítico Pre-Fallo (>102°C)',
+                data: [
+                  { x: 104, y: 43, r: 14 },
+                  { x: 108, y: 46, r: 16 }
+                ],
+                backgroundColor: 'rgba(220, 38, 38, 0.85)'
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { title: { display: true, text: 'Temperatura Motor (°C)' }, min: 70, max: 115 },
+              y: { title: { display: true, text: 'Consumo (L/100km)' }, min: 25, max: 50 }
+            }
+          }
+        }));
+      }
+    }
+
+    // Page 7: Streaming Chart
+    let streamRunning = true;
+    function startStreamingDemo() {
+      destroyActiveCharts();
+      streamRunning = true;
+      const ctx = document.getElementById('chart-streaming');
+      if (!ctx) return;
+
+      const labels = Array.from({ length: 15 }, (_, i) => `-${15 - i}s`);
+      const values = Array.from({ length: 15 }, () => Math.round(82 + Math.random() * 14));
+
+      const chart = registerChart(new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Temperatura Flota (°C)',
+            data: values,
+            borderColor: '#06b6d4',
+            backgroundColor: 'rgba(6, 182, 212, 0.15)',
+            fill: true,
+            tension: 0.35
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          scales: { y: { min: 70, max: 115 } }
+        }
+      }));
+
+      streamingInterval = setInterval(() => {
+        if (!streamRunning) return;
+        const now = new Date().toLocaleTimeString('es-CL', { hour12: false });
+        const nextVal = Math.round(80 + Math.random() * 28);
+        chart.data.labels.push(now);
+        chart.data.labels.shift();
+        chart.data.datasets[0].data.push(nextVal);
+        chart.data.datasets[0].data.shift();
+        chart.update();
+      }, 1200);
+    }
+
+    function toggleStreamingDemo() {
+      streamRunning = !streamRunning;
+      const btn = document.getElementById('btn-stream-toggle');
+      if (btn) btn.innerText = streamRunning ? 'Pausar Stream' : 'Reanudar Stream';
+    }
+
+    // Page 9: Misleading vs Honest Chart
+    function renderMisleadingChart(isMisleading) {
+      destroyActiveCharts();
+      const ctx = document.getElementById('chart-misleading');
+      const desc = document.getElementById('misleading-desc');
+      if (!ctx) return;
+
+      if (desc) {
+        desc.className = isMisleading ? 'text-xs text-rose-500 font-medium' : 'text-xs text-emerald-500 font-medium';
+        desc.innerText = isMisleading
+          ? 'Modo Engañoso: El eje Y inicia en 96%, exagerando una variación mínima de 1.8% como si fuera una caída dramática.'
+          : 'Modo Honesto: El eje Y comienza en 0%, mostrando la estabilidad real de la disponibilidad del servicio (98.2% a 96.4%).';
+      }
+
+      registerChart(new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+          datasets: [{
+            label: 'Disponibilidad SLA (%)',
+            data: [98.2, 97.9, 97.1, 96.4],
+            backgroundColor: isMisleading ? '#e11d48' : '#10b981',
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { min: isMisleading ? 96 : 0, max: 100 }
+          }
+        }
+      }));
+    }
+
+    // =========================================================================
+    // 4. SIMULATOR LOGIC (Pages 22, 23, 24)
+    // =========================================================================
+    function selectSimVis(key, choice) {
+      saveSimulatorState({ [key]: choice });
+      renderPage(22);
+    }
+
+    function renderSimVisPreview(key, choice) {
+      const fbEl = document.getElementById(`sim-feedback-${key}`);
+      const wrapEl = document.getElementById(`sim-chart-wrap-${key.replace('vis', '')}`);
+      const canvasEl = document.getElementById(`sim-chart-${key.replace('vis', '')}`);
+      if (!fbEl || !wrapEl || !canvasEl) return;
+
+      wrapEl.classList.remove('hidden');
+
+      const config = {
+        vis1: {
+          pie: {
+            ok: false,
+            msg: '✗ Error Crítico: Un gráfico de torta con 25 categorías es ilegible y destruye la relación continua entre temperatura y fallo.',
+            chart: { type: 'pie', data: { labels: Array.from({ length: 16 }, (_, i) => `${75 + i * 2}°C`), datasets: [{ data: Array.from({ length: 16 }, () => Math.random() * 10 + 2), backgroundColor: ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'] }] } }
+          },
+          raw_scatter: {
+            ok: false,
+            msg: '⚠ Subóptimo: Cargar 50M de nodos SVG crudos bloquea el navegador por overplotting.',
+            chart: { type: 'scatter', data: { datasets: [{ label: 'Saturación DOM', data: Array.from({ length: 180 }, () => ({ x: 80 + Math.random() * 25, y: Math.random() * 100 })), backgroundColor: '#f59e0b' }] } }
+          },
+          hexbin: {
+            ok: true,
+            msg: '✓ ¡Excelente decisión! El binning agregado por densidad con aceleración WebGL revela al instante el umbral crítico >102°C sin saturar memoria.',
+            chart: { type: 'bubble', data: { datasets: [{ label: 'Densidad Normal', data: [{ x: 82, y: 12, r: 16 }, { x: 88, y: 18, r: 22 }, { x: 94, y: 25, r: 15 }], backgroundColor: '#3b82f6' }, { label: 'Zona Riesgo Fallo', data: [{ x: 105, y: 78, r: 18 }, { x: 110, y: 92, r: 20 }], backgroundColor: '#ef4444' }] } }
+          }
+        },
+        vis2: {
+          sankey: {
+            ok: true,
+            msg: '✓ ¡Óptimo! Visualizar flujos y retrasos acumulados por corredor permite priorizar los 3 centros con mayor impacto financiero.',
+            chart: { type: 'bar', data: { labels: ['Ruta Norte-Centro', 'Ruta Sur-Puerto', 'Ruta Cordillera', 'Ruta Costa'], datasets: [{ label: 'Horas de Retraso Acumuladas', data: [420, 310, 140, 85], backgroundColor: ['#ef4444', '#f97316', '#6366f1', '#94a3b8'], borderRadius: 6 }] }, options: { indexAxis: 'y' } }
+          },
+          radar: {
+            ok: false,
+            msg: '✗ Error Visual: Superponer 12 series en un gráfico de radar genera una telaraña ilegible donde el área engaña la percepción.',
+            chart: { type: 'radar', data: { labels: ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'], datasets: [{ label: 'Flujo A', data: [80, 40, 90, 30, 70, 50], borderColor: '#ef4444' }, { label: 'Flujo B', data: [30, 85, 45, 90, 40, 75], borderColor: '#3b82f6' }] } }
+          },
+          table: {
+            ok: false,
+            msg: '⚠ Subóptimo: Una tabla de 144 celdas sin codificación visual obliga a leer fila por fila sin detectar patrones.',
+            chart: { type: 'bar', data: { labels: ['144 filas sin ordenar'], datasets: [{ label: 'Tiempo cognitivo de lectura (seg)', data: [48], backgroundColor: '#f59e0b' }] } }
+          }
+        },
+        vis3: {
+          streaming_bullet: {
+            ok: true,
+            msg: '✓ ¡Excelente! La ventana deslizante en tiempo real con alerta preatentiva en rojo permite detener unidades en <1 segundo.',
+            chart: { type: 'line', data: { labels: ['-5s', '-4s', '-3s', '-2s', '-1s', 'AHORA'], datasets: [{ label: 'Camión #408 (°C)', data: [91, 94, 98, 103, 107, 109], borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.2)', fill: true }] } }
+          },
+          wordcloud: {
+            ok: false,
+            msg: '✗ Error Grave: Las nubes de palabras no codifican magnitudes cuantitativas ni alertas temporales.',
+            chart: { type: 'bar', data: { labels: ['Precisión Operativa'], datasets: [{ label: 'Utilidad (%)', data: [5], backgroundColor: '#ef4444' }] } }
+          },
+          stacked_area: {
+            ok: false,
+            msg: '⚠ Subóptimo: Sumar temperaturas acumuladas anuales carece de sentido físico y oculta picos instantáneos.',
+            chart: { type: 'line', data: { labels: ['Ene', 'Mar', 'May', 'Jul'], datasets: [{ label: 'Acumulado sin sentido', data: [100, 210, 340, 490], fill: true, backgroundColor: 'rgba(245,158,11,0.3)' }] } }
+          }
+        }
+      };
+
+      const item = config[key]?.[choice];
+      if (!item) return;
+
+      fbEl.className = `mt-3 p-3 rounded-xl text-xs font-medium ${item.ok ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/50 dark:text-emerald-200' : 'bg-rose-100 text-rose-900 dark:bg-rose-900/50 dark:text-rose-200'}`;
+      fbEl.innerText = item.msg;
+
+      registerChart(new Chart(canvasEl, {
+        type: item.chart.type,
+        data: item.chart.data,
+        options: { responsive: true, maintainAspectRatio: false, ...(item.chart.options || {}) }
+      }));
+    }
+
+    function evaluateSimulator() {
+      const st = getSimulatorState();
+      const checks = [
+        {
+          ok: st.vis1 === 'hexbin',
+          label: 'Visualización 1: Correlación Térmica en 50M de registros',
+          feedback: st.vis1 === 'hexbin'
+            ? 'Seleccionaste correctamente el binning por densidad con WebGL, evitando el colapso del navegador.'
+            : 'Debiste elegir Hexagonal Binning / Heatmap WebGL para evitar overplotting y saturación del DOM.'
+        },
+        {
+          ok: st.vis2 === 'sankey',
+          label: 'Visualización 2: Flujos Logísticos Origen-Destino',
+          feedback: st.vis2 === 'sankey'
+            ? 'Excelente elección: Sankey / matriz ordenada expone de inmediato los corredores con mayor retraso.'
+            : 'El diagrama de Sankey o matriz ordenada es superior para analizar flujos entre 12 centros.'
+        },
+        {
+          ok: st.vis3 === 'streaming_bullet',
+          label: 'Visualización 3: Alertas Críticas en Tiempo Real',
+          feedback: st.vis3 === 'streaming_bullet'
+            ? 'Correcto: la serie temporal streaming con alerta preatentiva permite intervención preventiva.'
+            : 'Se requiere una serie temporal streaming con umbral crítico destacado mediante color preatentivo.'
+        },
+        {
+          ok: st.archIngest === 'streaming_kafka',
+          label: 'Arquitectura: Capa de Ingesta IoT',
+          feedback: st.archIngest === 'streaming_kafka'
+            ? 'Kafka / PubSub absorbe los 50M eventos JSON/día en tiempo real para disparar alertas de motor.'
+            : 'Una carga Batch nocturna impide alertar fallos mecánicos que ocurren en ruta durante el día.'
+        },
+        {
+          ok: st.archStorage === 'lakehouse_medallion',
+          label: 'Arquitectura: Almacenamiento Analítico',
+          feedback: st.archStorage === 'lakehouse_medallion'
+            ? 'El Data Lakehouse Medallion en Parquet/Delta escala económicamente y unifica JSON IoT con SQL.'
+            : 'Una base MySQL monolítica sin particionar degradará su rendimiento ante 1,500 millones de filas mensuales.'
+        },
+        {
+          ok: st.archModel === 'predictive_ml',
+          label: 'Ciencia de Datos: Enfoque Analítico',
+          feedback: st.archModel === 'predictive_ml'
+            ? 'El mantenimiento predictivo anticipa averías antes de que ocurran, atacando la pérdida del 18%.'
+            : 'Los reportes descriptivos mensuales solo muestran el problema después de haber perdido rentabilidad.'
+        },
+        {
+          ok: st.archKpi === 'otif_roi',
+          label: 'Negocio: KPI Rector de Éxito',
+          feedback: st.archKpi === 'otif_roi'
+            ? 'Alineaste el proyecto con reducción de fallos no planificados, entregas OTIF y ROI financiero.'
+            : 'Las líneas de código son métricas de vanidad; el directorio evalúa impacto en rentabilidad y OTIF.'
+        }
+      ];
+
+      const correctCount = checks.filter(c => c.ok).length;
+      const score = Math.round((correctCount / checks.length) * 100);
+      const visScore = Math.round(((checks[0].ok + checks[1].ok + checks[2].ok) / 3) * 100);
+      const archScore = Math.round(((checks[3].ok + checks[4].ok) / 2) * 100);
+      const mlScore = checks[5].ok ? 100 : 20;
+      const bizScore = checks[6].ok ? 100 : 20;
+
+      return {
+        score,
+        correctCount,
+        items: checks,
+        dimensions: [visScore, archScore, mlScore, bizScore],
+        badge: score >= 85 ? 'ARQUITECTO CERTIFICADO' : score >= 55 ? 'NIVEL INTERMEDIO' : 'REQUIERE REVISIÓN',
+        summary: score >= 85
+          ? '¡Sobresaliente! Has diseñado una solución escalable, visualmente rigurosa y alineada con el retorno financiero de TransAndes Cargo.'
+          : 'Revisa los criterios marcados en rojo y ajusta tus decisiones en las Páginas 22 y 23 para optimizar la propuesta.'
+      };
+    }
+
+    function resetSimulator() {
+      localStorage.removeItem(STORAGE_KEYS.SIMULATOR);
+      showToast('Simulador reiniciado', 'info');
+      renderPage(22);
+    }
+
+    // =========================================================================
+    // 5. PROPOSAL GENERATOR & CERTIFICATE HELPERS (Pages 25 & 30)
+    // =========================================================================
+    function buildProposalMarkdown() {
+      const author = document.getElementById('prop-author')?.value || 'Arquitecto Big Data';
+      const title = document.getElementById('prop-title')?.value || 'Plataforma Analítica TransAndes 360';
+      const budget = document.getElementById('prop-budget')?.value || '$145,000 USD';
+      const roi = document.getElementById('prop-roi')?.value || '$620,000 USD/año (ROI 327%)';
+
+      return `# PROPUESTA EJECUTIVA DE PROYECTO BIG DATA & DATA SCIENCE
+**Proyecto:** ${title}
+**Autor:** ${author}
+**Cliente:** TransAndes Cargo S.A.
+**Fecha:** ${new Date().toLocaleDateString('es-CL')}
+
+---
+
+## 1. Resumen Ejecutivo y Problema de Negocio
+TransAndes Cargo registra actualmente una caída del **18% en su rentabilidad operativa** impulsada por fallos mecánicos imprevistos en ruta y retrasos en corredores interurbanos. Esta propuesta establece la implementación de una plataforma analítica en tiempo real capaz de procesar **50 millones de eventos diarios IoT (JSON)** junto con el historial transaccional **SQL** de mantenimiento y facturación.
+
+## 2. Objetivos SMART y KPIs de Éxito
+* **KPI de Negocio 1:** Reducir los fallos mecánicos no planificados en un **35%** dentro de los primeros 6 meses post-despliegue.
+* **KPI de Negocio 2:** Incrementar el indicador de entregas a tiempo (**OTIF**) del 79% al **92%**.
+* **KPI Técnico:** Latencia de alerta térmica crítica **< 2 segundos (p99)** y disponibilidad de pipeline del **99.9%**.
+
+## 3. Arquitectura Técnica de Referencia (Lakehouse Medallion)
+1. **Ingesta:** Streaming distribuido vía **Apache Kafka / Cloud Pub/Sub** para telemetría IoT y CDC para tablas SQL.
+2. **Almacenamiento (Medallion):**
+   * *Bronze:* Eventos JSON crudos particionados por fecha.
+   * *Silver:* Tablas limpias y deduplicadas en formato columnar **Apache Parquet / Delta Lake**.
+   * *Gold:* Tablas agregadas y Feature Store para ML y BI.
+3. **Analítica y Visualización:** Modelos de mantenimiento predictivo (XGBoost/Random Forest) y cuadros de mando ejecutivos con agregación por densidad WebGL y alertas preatentivas.
+
+## 4. Estimación Financiera (FinOps) y ROI
+* **Inversión Estimada Año 1 (Cloud + Ingeniería):** ${budget}
+* **Impacto Financiero Proyectado:** ${roi}
+
+## 5. Gobierno del Dato y Mitigación de Riesgos
+* Seudonimización de identificadores de conductores (cumplimiento privacidad) y validación automatizada de calidad de sensores mediante Data Contracts.`;
+    }
+
+    function updateProposalPreview() {
+      const box = document.getElementById('printable-area');
+      if (box) box.textContent = buildProposalMarkdown();
+    }
+
+    function downloadProposalMarkdown() {
+      const content = buildProposalMarkdown();
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Propuesta_Proyecto_BigData_TransAndes.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo .md descargado correctamente', 'success');
+    }
+
+    function toggleChecklistItem(id, checked) {
+      const current = JSON.parse(localStorage.getItem(STORAGE_KEYS.CHECKLIST) || '{}');
+      current[id] = checked;
+      localStorage.setItem(STORAGE_KEYS.CHECKLIST, JSON.stringify(current));
+      showToast('Checklist actualizado', 'success');
+    }
+
+    function updateCertPreview(val) {
+      localStorage.setItem(STORAGE_KEYS.CERT_NAME, val);
+      const el = document.getElementById('cert-display-name');
+      if (el) el.innerText = val.trim() || 'Nombre del Estudiante';
+    }
+
+    // =========================================================================
+    // 6. SPA ROUTING, SIDEBAR & PROGRESS CONTROLS
+    // =========================================================================
+    function getCurrentPageId() {
+      const match = window.location.hash.match(/^#page-(\d+)$/);
+      const num = match ? parseInt(match[1], 10) : 1;
+      return num >= 1 && num <= 30 ? num : 1;
+    }
+
+    function navigateTo(pageId) {
+      const clamped = Math.max(1, Math.min(30, pageId));
+      window.location.hash = `#page-${clamped}`;
+      toggleSidebar(false);
+    }
+
+    function navigateRelative(delta) {
+      navigateTo(getCurrentPageId() + delta);
+    }
+
+    function toggleCurrentPageComplete() {
+      const id = getCurrentPageId();
+      const completed = getCompletedPages();
+      if (completed.includes(id)) {
+        saveCompletedPages(completed.filter(p => p !== id));
+        showToast(`Página ${id} marcada como pendiente`, 'info');
+      } else {
+        saveCompletedPages([...completed, id]);
+        showToast(`¡Página ${id} completada!`, 'success');
+      }
+      updateCompleteButtonUI(id);
+    }
+
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEYS.COMPLETED);
+      updateProgressUI();
+      renderSidebar();
+      updateCompleteButtonUI(getCurrentPageId());
+      showToast('Progreso del curso reiniciado', 'info');
+    }
+
+    function updateProgressUI() {
+      const completed = getCompletedPages().length;
+      const pct = Math.round((completed / 30) * 100);
+      const textEl = document.getElementById('progress-text');
+      const barEl = document.getElementById('progress-bar');
+      if (textEl) textEl.innerText = `${completed}/30 (${pct}%)`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function updateCompleteButtonUI(pageId) {
+      const btn = document.getElementById('btn-mark-complete');
+      const txt = document.getElementById('btn-mark-complete-text');
+      const isDone = getCompletedPages().includes(pageId);
+      if (!btn || !txt) return;
+      if (isDone) {
+        btn.className = 'px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-emerald-600 text-white border border-emerald-600 transition shadow-xs';
+        txt.innerText = 'Completada';
+      } else {
+        btn.className = 'px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-xs';
+        txt.innerText = 'Marcar completada';
+      }
+    }
+
+    function renderSidebar(filterText = '') {
+      const nav = document.getElementById('sidebar-nav');
+      if (!nav) return;
+      const currentId = getCurrentPageId();
+      const completed = getCompletedPages();
+      const query = filterText.trim().toLowerCase();
+
+      nav.innerHTML = BLOCKS.map(block => {
+        const blockPages = PAGES.filter(p => p.block === block.id && (!query || p.title.toLowerCase().includes(query) || `página ${p.id}`.includes(query)));
+        if (blockPages.length === 0) return '';
+
+        const isBlockActive = blockPages.some(p => p.id === currentId) || query.length > 0;
+        const doneInBlock = PAGES.filter(p => p.block === block.id && completed.includes(p.id)).length;
+        const totalInBlock = PAGES.filter(p => p.block === block.id).length;
+
+        return `
+          <details ${isBlockActive ? 'open' : ''} class="group rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 overflow-hidden">
+            <summary class="px-3 py-2.5 cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-bold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 select-none">
+              <span class="truncate">${block.title}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 shrink-0">${doneInBlock}/${totalInBlock}</span>
+            </summary>
+            <div class="p-1.5 space-y-1 border-t border-slate-200/70 dark:border-slate-800">
+              ${blockPages.map(p => {
+                const active = p.id === currentId;
+                const done = completed.includes(p.id);
+                return `
+                  <button
+                    onclick="navigateTo(${p.id})"
+                    class="w-full text-left px-2.5 py-2 rounded-xl text-xs flex items-start gap-2 transition ${active ? 'bg-indigo-600 text-white font-semibold shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800'}"
+                  >
+                    <span class="mt-0.5 shrink-0 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${done ? (active ? 'bg-white text-indigo-600' : 'bg-emerald-500 text-white') : (active ? 'bg-indigo-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300')}">
+                      ${done ? '✓' : p.id}
+                    </span>
+                    <span class="leading-snug">${p.title}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </details>
+        `;
+      }).join('');
+    }
+
+    function filterSidebar(val) {
+      renderSidebar(val);
+    }
+
+    function renderPage(pageId) {
+      destroyActiveCharts();
+      const page = PAGES.find(p => p.id === pageId) || PAGES[0];
+      const block = BLOCKS.find(b => b.id === page.block);
+
+      // Update Header & Breadcrumbs
+      document.getElementById('breadcrumb-block').innerText = block ? block.title : '';
+      document.getElementById('breadcrumb-title').innerText = `Página ${page.id}: ${page.title}`;
+      document.getElementById('footer-page-num').innerText = page.id;
+
+      // Prev / Next buttons state
+      document.getElementById('btn-prev').disabled = page.id <= 1;
+      document.getElementById('btn-next').disabled = page.id >= 30;
+
+      updateCompleteButtonUI(page.id);
+      renderSidebar(document.getElementById('sidebar-search')?.value || '');
+
+      // Inject Page Content
+      const container = document.getElementById('page-content');
+      container.innerHTML = `
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <div class="flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-1">
+            <span>LECCIÓN ${page.id} DE 30</span>
+            <span>•</span>
+            <span>${block ? block.title.toUpperCase() : ''}</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            ${page.title}
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            ${page.subtitle}
+          </p>
+        </div>
+        ${page.render()}
+      `;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (typeof page.onMount === 'function') {
+        requestAnimationFrame(() => page.onMount());
+      }
+    }
+
+    // Boot Application
+    window.addEventListener('hashchange', () => renderPage(getCurrentPageId()));
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      updateProgressUI();
+      renderPage(getCurrentPageId());
+    });
+  </script>
+</body>
+</html>
